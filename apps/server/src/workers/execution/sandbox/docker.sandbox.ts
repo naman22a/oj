@@ -281,7 +281,11 @@ export class DockerSandbox implements Sandbox {
                         timeMs: metrics.timeMs ?? performance.now() - startedAt,
                         memoryKb: metrics.memoryKb,
                         timedOut,
-                        memoryExceeded: state.OOMKilled,
+                        memoryExceeded:
+                            state.OOMKilled ||
+                            (state.ExitCode === 137 &&
+                                !timedOut &&
+                                !outputExceeded),
                         outputExceeded
                     });
                 } catch (error) {

@@ -31,7 +31,7 @@ services:
     volumes:
       - grafana_data:/var/lib/grafana
     ports:
-      - "127.0.0.1:3001:3000"
+      - "127.0.0.1:3000:3000"
     networks:
       - oj-internal
     depends_on:

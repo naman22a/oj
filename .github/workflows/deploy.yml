@@ -21,7 +21,7 @@ jobs:
 
                   echo "Deploying OJ version: ${OJ_VERSION}"
 
-                  docker compose up -d --remove-orphans
+                  docker compose up -d
 
             - name: Cleanup unused Docker images
               run: /home/naman/oj/apps/server/scripts/cleanup-docker-images.sh

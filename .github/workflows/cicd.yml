@@ -1,4 +1,4 @@
-name: Backend CI
+name: Backend CI/CD
 
 on:
     push:
@@ -19,7 +19,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: backend-ci-${{ github.ref }}
+    group: backend-cicd-${{ github.ref }}
     cancel-in-progress: true
 
 jobs:
@@ -35,16 +35,16 @@ jobs:
         uses: ./.github/workflows/docker-lint.yml
 
     build-and-test:
-        uses: ./github/workflows/build-and-test.yml
+        uses: ./.github/workflows/build-and-test.yml
         secrets: inherit
 
     docker-build-and-push:
-        uses: ./github/workflows/docker-build-and-push.yml
+        uses: ./.github/workflows/docker-build-and-push.yml
         needs: [build-and-test]
         secrets: inherit
 
     # CD
     deploy:
         needs: [docker-build-and-push]
-        uses: ./github/workflows/deploy.yml
+        uses: ./.github/workflows/deploy.yml
         secrets: inherit

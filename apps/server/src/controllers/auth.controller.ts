@@ -30,6 +30,7 @@ import {
     type RefreshTokenPayload
 } from '../services/token.js';
 import jwt from 'jsonwebtoken';
+import { raw } from '@mikro-orm/core';
 
 // POST /api/auth/register
 export const postRegister: Fastify.RouteHandler<RegisterType> = async (
@@ -355,10 +356,10 @@ export const postResetPassword: Fastify.RouteHandler<
         if (count === 0) return reply.status(400).send({ ok: false });
 
         // increment token version
-        const qb = em.createQueryBuilder(User);
-        await qb
+        await em
+            .createQueryBuilder(User)
             .update({
-                tokenVersion: qb.raw('token_version + 1')
+                tokenVersion: raw('token_version + 1')
             })
             .where({ id: user.id })
             .execute();

@@ -147,13 +147,13 @@ The production deployment uses prebuilt Docker images hosted on Docker Hub. You 
 
 The application publishes five Docker images:
 
-| Image                    | Tag     | Purpose                                      |
-| ------------------------ | ------- | -------------------------------------------- |
-| `naman22a/oj-server`     | `1.0.0` | Backend API, worker, migrations, and seeders |
-| `naman22a/oj-cpp`        | `1.0.0` | C++ execution environment                    |
-| `naman22a/oj-java`       | `1.0.0` | Java execution environment                   |
-| `naman22a/oj-python`     | `1.0.0` | Python execution environment                 |
-| `naman22a/oj-javascript` | `1.0.0` | JavaScript execution environment             |
+| Image                    | Tag      | Purpose                                      |
+| ------------------------ | -------- | -------------------------------------------- |
+| `naman22a/oj-server`     | `latest` | Backend API, worker, migrations, and seeders |
+| `naman22a/oj-cpp`        | `latest` | C++ execution environment                    |
+| `naman22a/oj-java`       | `latest` | Java execution environment                   |
+| `naman22a/oj-python`     | `latest` | Python execution environment                 |
+| `naman22a/oj-javascript` | `latest` | JavaScript execution environment             |
 
 ### 1. Clone the repository
 
@@ -187,16 +187,16 @@ Generate strong authentication secrets before deployment.
 Pull the backend image:
 
 ```bash
-docker pull naman22a/oj-server:1.0.0
+docker pull naman22a/oj-server:latest
 ```
 
 Pull the language execution images:
 
 ```bash
-docker pull naman22a/oj-cpp:1.0.0
-docker pull naman22a/oj-java:1.0.0
-docker pull naman22a/oj-python:1.0.0
-docker pull naman22a/oj-javascript:1.0.0
+docker pull naman22a/oj-cpp:latest
+docker pull naman22a/oj-java:latest
+docker pull naman22a/oj-python:latest
+docker pull naman22a/oj-javascript:latest
 ```
 
 These images must be available to the Docker daemon used by the execution worker.

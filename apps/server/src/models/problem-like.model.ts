@@ -14,7 +14,7 @@ export class ProblemLike {
     @Property({ fieldName: 'userId', primary: true })
     userId!: number;
 
-    @ManyToOne('Problem', { primary: true, onDelete: 'cascade' })
+    @ManyToOne('Problem', { primary: true, deleteRule: 'cascade' })
     problem!: Rel<Problem>;
 
     @Property({ fieldName: 'isLike' })

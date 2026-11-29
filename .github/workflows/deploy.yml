@@ -1,0 +1,24 @@
+name: Deploy to Production
+
+on:
+    workflow_call:
+
+jobs:
+    deploy:
+        runs-on: self-hosted
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+
+        concurrency:
+            group: oj-production-deploy
+            cancel-in-progress: false
+
+        steps:
+            - name: Deploy latest commit
+              run: |
+                  cd /home/naman/oj
+
+                  export OJ_VERSION="${GITHUB_SHA}"
+
+                  echo "Deploying OJ version: ${OJ_VERSION}"
+
+                  docker compose up -d --remove-orphans

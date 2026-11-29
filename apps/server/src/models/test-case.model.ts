@@ -14,7 +14,7 @@ import { Problem } from './problem.model.js';
 export class TestCase extends NumericIdEntity {
     [OptionalProps]?: 'isSample' | 'isActive' | 'explanation' | 'createdAt';
 
-    @ManyToOne('Problem', { onDelete: 'cascade' })
+    @ManyToOne('Problem', { deleteRule: 'cascade' })
     problem!: Rel<Problem>;
 
     @Property({ columnType: 'text' })

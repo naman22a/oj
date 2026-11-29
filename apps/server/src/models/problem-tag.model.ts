@@ -6,9 +6,9 @@ import { Tag } from './tag.model.js';
 export class ProblemTag {
     [PrimaryKeyProp]?: ['problem', 'tag'];
 
-    @ManyToOne('Problem', { primary: true, onDelete: 'cascade' })
+    @ManyToOne('Problem', { primary: true, deleteRule: 'cascade' })
     problem!: Rel<Problem>;
 
-    @ManyToOne('Tag', { primary: true, onDelete: 'cascade' })
+    @ManyToOne('Tag', { primary: true, deleteRule: 'cascade' })
     tag!: Rel<Tag>;
 }

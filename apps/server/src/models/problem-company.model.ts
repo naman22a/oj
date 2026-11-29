@@ -12,10 +12,10 @@ import { Company } from './company.model.js';
 export class ProblemCompany {
     [PrimaryKeyProp]?: ['problem', 'company'];
 
-    @ManyToOne('Problem', { primary: true, onDelete: 'cascade' })
+    @ManyToOne('Problem', { primary: true, deleteRule: 'cascade' })
     problem!: Rel<Problem>;
 
-    @ManyToOne('Company', { primary: true, onDelete: 'cascade' })
+    @ManyToOne('Company', { primary: true, deleteRule: 'cascade' })
     company!: Rel<Company>;
 
     @Property({ default: 1 })

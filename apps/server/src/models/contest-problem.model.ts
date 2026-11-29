@@ -11,7 +11,7 @@ import { Contest } from './contest.model.js';
 export class ContestProblem {
     [PrimaryKeyProp]?: ['contest', 'problemId'];
 
-    @ManyToOne(() => Contest, { primary: true, onDelete: 'cascade' })
+    @ManyToOne(() => Contest, { primary: true, deleteRule: 'cascade' })
     contest!: Rel<Contest>;
 
     @Property({ fieldName: 'problemId', primary: true })

@@ -16,7 +16,7 @@ export class DiscussionVote {
     @Property({ fieldName: 'userId', primary: true })
     userId!: number;
 
-    @ManyToOne(() => Comment, { primary: true, onDelete: 'cascade' })
+    @ManyToOne(() => Comment, { primary: true, deleteRule: 'cascade' })
     comment!: Rel<Comment>;
 
     @Enum(() => VoteType)

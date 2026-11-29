@@ -15,7 +15,7 @@ import { DiscussionVote } from './discussion-vote.model.js';
 @Index({ properties: ['problem'] })
 @Index({ properties: ['userId'] })
 export class Comment extends NumericIdEntity {
-    @ManyToOne('Problem', { onDelete: 'cascade' })
+    @ManyToOne('Problem', { deleteRule: 'cascade' })
     problem!: Rel<Problem>;
 
     // Source schema stores userId as a scalar without a User relation/FK.
@@ -25,7 +25,7 @@ export class Comment extends NumericIdEntity {
     @ManyToOne(() => Comment, {
         fieldName: 'parentId',
         nullable: true,
-        onDelete: 'cascade'
+        deleteRule: 'cascade'
     })
     parent?: Rel<Comment>;
 

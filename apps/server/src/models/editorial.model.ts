@@ -12,7 +12,7 @@ import { Problem } from './problem.model.js';
 export class Editorial extends NumericIdEntity {
     [OptionalProps]?: 'isOfficial' | 'createdAt' | 'updatedAt';
 
-    @ManyToOne('Problem', { onDelete: 'cascade' })
+    @ManyToOne('Problem', { deleteRule: 'cascade' })
     problem!: Rel<Problem>;
 
     @Property({ length: 255 })

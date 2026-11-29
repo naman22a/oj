@@ -6,7 +6,7 @@ import { Contest } from './contest.model.js';
 @Unique({ properties: ['contest', 'userId'] })
 @Index({ properties: ['userId'] })
 export class ContestParticipant extends NumericIdEntity {
-    @ManyToOne(() => Contest, { onDelete: 'cascade' })
+    @ManyToOne(() => Contest, { deleteRule: 'cascade' })
     contest!: Contest;
 
     @Property({ fieldName: 'userId' })

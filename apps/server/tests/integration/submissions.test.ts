@@ -214,6 +214,10 @@ int main() {
         const orm = await getORM();
         const em = orm.em.fork();
 
+        if (userId === undefined) {
+            throw new Error('User ID is required');
+        }
+
         const submissions = await em.find(Submission, {
             userId,
             idempotencyKey
@@ -310,6 +314,10 @@ int main() {
 
         const orm = await getORM();
         const em = orm.em.fork();
+
+        if (userId === undefined) {
+            throw new Error('User ID is required');
+        }
 
         const submissions = await em.find(Submission, {
             userId,

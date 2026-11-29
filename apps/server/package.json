@@ -13,10 +13,10 @@
         "mg:list": "mikro-orm migration:list",
         "seed": "NODE_OPTIONS='--import tsx' mikro-orm seeder:run --class DatabaseSeeder",
         "drop:db": "mikro-orm schema:drop --drop-db --run",
-        "test": "vitest run",
-        "test:watch": "vitest",
-        "test:unit": "vitest run tests/unit",
-        "test:integration": "vitest run tests/integration"
+        "test": "NODE_OPTIONS='--import tsx' vitest run",
+        "test:watch": "NODE_OPTIONS='--import tsx' vitest",
+        "test:unit": "NODE_OPTIONS='--import tsx' vitest run tests/unit",
+        "test:integration": "NODE_OPTIONS='--import tsx' vitest run tests/integration"
     },
     "keywords": [],
     "devEngines": {

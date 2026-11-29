@@ -4,12 +4,17 @@ import type { PostgreSqlDriver } from '@mikro-orm/postgresql';
 
 let ormInstance: MikroORM<PostgreSqlDriver> | null = null;
 
-export const getORM = async () => {
-    if (!ormInstance) {
-        ormInstance = await MikroORM.init(config);
+export async function getORM() {
+    if (ormInstance) return ormInstance;
+
+    try {
+        ormInstance = await MikroORM.init<PostgreSqlDriver>(config);
+        return ormInstance;
+    } catch (error) {
+        ormInstance = null;
+        throw error;
     }
-    return ormInstance;
-};
+}
 
 export const getEM = async () => {
     const orm = await getORM();

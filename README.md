@@ -261,6 +261,41 @@ curl http://127.0.0.1:5000/api/health
 
 The API is bound to localhost on port `5000`, ready to be exposed through a reverse proxy.
 
+## Observability
+
+The deployment includes a monitoring and logging stack to provide visibility into host resources, container metrics, and application logs.
+
+**Monitoring Stack**
+
+- **Grafana** — Dashboard visualization and monitoring.
+- **Prometheus** — Metrics collection and storage.
+- **Node Exporter** — Host-level CPU, memory, disk, and network metrics.
+- **cAdvisor** — Docker container resource utilization.
+- **Loki** — Centralized log aggregation.
+- **Promtail** — Log collection and forwarding to Loki.
+
+**Available Monitoring Views**
+
+| Dashboard / View | Purpose                                                                   |
+| ---------------- | ------------------------------------------------------------------------- |
+| Node Exporter    | Host CPU, memory, disk, and network utilization.                          |
+| cAdvisor         | Container-level CPU, memory, and resource usage.                          |
+| Loki Explore     | Query and inspect application and container logs through Grafana Explore. |
+
+### Monitoring Screenshots
+
+**Node Exporter Dashboard**
+
+![Node Exporter Dashboard](./docs/observability/node-exporter.png)
+
+**cAdvisor Dashboard**
+
+![cAdvisor Dashboard](./docs/observability/cadvisor.png)
+
+**Centralized Logs — Grafana Explore**
+
+![Loki Logs](./docs/observability/loki-logs.png)
+
 ## Development
 
 The backend and frontend can also be developed independently.

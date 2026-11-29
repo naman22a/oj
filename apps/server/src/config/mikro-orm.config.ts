@@ -2,6 +2,7 @@ import 'dotenv/config';
 import * as path from 'path';
 import { PostgreSqlDriver, type Options } from '@mikro-orm/postgresql';
 import { TsMorphMetadataProvider } from '@mikro-orm/reflection';
+import { ReflectMetadataProvider } from '@mikro-orm/core';
 import { SqlHighlighter } from '@mikro-orm/sql-highlighter';
 import { __prod__ } from '../common/constants/index.js';
 import { SeedManager } from '@mikro-orm/seeder';
@@ -13,7 +14,10 @@ const config: Options = {
     entities: ['./dist/**/*.model.js'],
     entitiesTs: ['./src/**/*.model.ts'],
 
-    metadataProvider: TsMorphMetadataProvider,
+    metadataProvider:
+        process.env.NODE_ENV === 'test'
+            ? ReflectMetadataProvider
+            : TsMorphMetadataProvider,
 
     migrations: {
         path: path.join(process.cwd(), 'dist/migrations'),

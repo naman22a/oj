@@ -52,7 +52,7 @@ COPY --from=build --chown=app:app /app/dist ./dist
 COPY --from=build --chown=app:app /app/src/migrations ./src/migrations
 COPY --from=docker-cli /usr/local/bin/docker /usr/local/bin/docker
 
-USER app
+USER 10001:10001
 
 EXPOSE 5000
 

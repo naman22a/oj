@@ -36,6 +36,7 @@ jobs:
 
     build-and-test:
         uses: ./.github/workflows/build-and-test.yml
+        needs: [secrets-scan, dependency-scan, docker-scan]
         secrets: inherit
 
     docker-build-and-push:

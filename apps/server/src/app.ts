@@ -12,6 +12,7 @@ import problemsRoutes from './routes/problems.route.js';
 import tagsRoutes from './routes/tags.route.js';
 import companiesRoutes from './routes/companies.route.js';
 import submissionsRoutes from './routes/submissions.route.js';
+import aiRoutes from './routes/ai.route.js';
 
 declare module 'fastify' {
     interface FastifyRequest {
@@ -55,6 +56,7 @@ export async function buildApp() {
             instance.register(tagsRoutes, { prefix: '/tags' });
             instance.register(companiesRoutes, { prefix: '/companies' });
             instance.register(submissionsRoutes, { prefix: '/submissions' });
+            instance.register(aiRoutes, { prefix: '/ai' });
         },
         { prefix: '/api' }
     );

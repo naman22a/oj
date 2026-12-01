@@ -18,6 +18,7 @@ jobs:
                   cd /home/naman/oj
 
                   export OJ_VERSION="${GITHUB_SHA}"
+                  export OJ_AI_VERSION="${GITHUB_SHA}"
 
                   echo "Deploying OJ version: ${OJ_VERSION}"
 

@@ -241,12 +241,11 @@ const Login: React.FC = () => {
                             type="submit"
                             form="form-login"
                             variant="outline"
-                            onClick={() =>
-                                onSubmit({
-                                    email: 'test@gmail.com',
-                                    password: 'test123'
-                                })
-                            }
+                            onClick={() => {
+                                form.setValue('email', 'test@gmail.com');
+                                form.setValue('password', 'test123');
+                                form.handleSubmit(onSubmit);
+                            }}
                         >
                             Guest Login
                         </Button>

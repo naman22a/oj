@@ -1,0 +1,46 @@
+name: AI Service CI/CD
+
+on:
+    push:
+        branches:
+            - master
+        paths:
+            - 'apps/ai-service/**'
+            - '.github/workflows/**/*.yml'
+
+    pull_request:
+        branches:
+            - master
+        paths:
+            - 'apps/ai-service/**'
+            - '.github/workflows/**/*.yml'
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ai-cicd-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    # CI
+    secrets-scan:
+        uses: ./.github/workflows/secrets-scan.yml
+        secrets: inherit
+
+    dependency-scan:
+        uses: ./.github/workflows/dependency-scan-ai-service.yml
+
+    docker-scan:
+        uses: ./.github/workflows/docker-lint.yml
+
+    docker-build-and-push:
+        uses: ./.github/workflows/docker-build-and-push-ai-service.yml
+        needs: [build-and-test]
+        secrets: inherit
+
+    # CD
+    deploy:
+        needs: [docker-build-and-push]
+        uses: ./.github/workflows/deploy.yml
+        secrets: inherit

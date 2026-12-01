@@ -1,0 +1,29 @@
+name: Deploy AI Service to Production
+
+on:
+    workflow_call:
+
+jobs:
+    deploy:
+        runs-on: self-hosted
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+
+        concurrency:
+            group: oj-production-deploy-ai-service
+            cancel-in-progress: false
+
+        steps:
+            - name: Deploy latest commit
+              run: |
+                  cd /home/naman/oj
+
+                  export OJ_VERSION="${GITHUB_SHA}"
+                  export OJ_AI_VERSION="${GITHUB_SHA}"
+
+                  echo "Deploying OJ version: ${OJ_VERSION}"
+
+                  docker compose pull ai-service
+                  docker compose up -d --no-deps ai-service
+
+            - name: Cleanup unused Docker images
+              run: /home/naman/oj/apps/server/scripts/cleanup-docker-images.sh

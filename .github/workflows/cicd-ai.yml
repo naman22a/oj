@@ -36,7 +36,7 @@ jobs:
 
     docker-build-and-push:
         uses: ./.github/workflows/docker-build-and-push-ai-service.yml
-        needs: [build-and-test]
+        needs: [secrets-scan, dependency-scan, docker-scan]
         secrets: inherit
 
     # CD

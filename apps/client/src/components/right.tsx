@@ -15,7 +15,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { useStore } from '../store';
 import { LANG_CONFIGS, languages } from '@/constants';
 import Editor from '@monaco-editor/react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { getAccessToken } from '../global';
 import { connectSocket, getSocket } from '../lib/socket';
 import API from '../api';
@@ -25,6 +25,7 @@ import { outputsMatch } from '../utils';
 import { Separator } from './ui/separator';
 import { ScrollArea } from './ui/scroll-area';
 import axios from 'axios';
+import Markdown from 'react-markdown';
 
 interface Props {
     problem: ExtendedProblem;
@@ -138,8 +139,15 @@ const Right: React.FC<Props> = ({ problem }) => {
     const { language, code, setCode, setLanguage } = useStore();
     const activeSubmissionIdRef = useRef<number | null>(null);
     const submittingRef = useRef(false);
-
     const earlyUpdatesRef = useRef(new Map<number, SubmissionUpdate>());
+    const explainErrorMutation = useMutation({
+        mutationKey: ['ai', 'explain-error'],
+        mutationFn: async (body: {
+            code: string;
+            language: string;
+            error_message: string;
+        }) => await API.post('/ai/explain-error', body)
+    });
 
     const handleSubmissionUpdate = (res: SubmissionUpdate) => {
         switch (res.status) {
@@ -356,7 +364,7 @@ const Right: React.FC<Props> = ({ problem }) => {
     };
 
     return (
-        <div className="w-full overflow-y-scroll md:w-1/2 p-5">
+        <ScrollArea className="w-full h-screen md:w-1/2 p-5">
             Language:{' '}
             <DropdownMenu>
                 <DropdownMenuTrigger className="px-6 py-1 border-2 border-gray-600 rounded-2xl mb-5">
@@ -428,21 +436,56 @@ const Right: React.FC<Props> = ({ problem }) => {
                 </ScrollArea>
             )}
             {errorMessage && (
-                <div className="my-4 rounded-lg border border-red-500/40 bg-[#1e1e1e] overflow-hidden">
-                    <div className="px-4 py-2 bg-red-500/10 border-b border-red-500/30">
+                <div className="my-4 rounded-lg border bg-[#1e1e1e] overflow-hidden">
+                    <div className="px-4 py-2 bg-red-500/10 border-b border-red-500/30 flex justify-between items-center">
                         <h3 className="text-sm font-semibold text-red-400">
                             Execution Error
                         </h3>
+                        <Button
+                            variant="outline"
+                            disabled={explainErrorMutation.isPending}
+                            onClick={() => {
+                                explainErrorMutation.mutateAsync({
+                                    code,
+                                    language,
+                                    error_message: errorMessage
+                                });
+                            }}
+                        >
+                            Explain Error
+                            {explainErrorMutation.isPending && <Spinner />}
+                        </Button>
                     </div>
 
-                    <ScrollArea className="max-h-62.5">
+                    <div>
                         <pre className="p-4 text-sm text-red-300 font-mono whitespace-pre-wrap wrap-break-word">
                             {errorMessage}
                         </pre>
-                    </ScrollArea>
+                    </div>
+
+                    {explainErrorMutation.data?.data.explaination && (
+                        <>
+                            <div className="px-4 py-2 bg-green-500/10 border border-green-500/30 flex justify-between items-center">
+                                <h3 className="text-sm font-semibold text-green-400">
+                                    AI Explaination
+                                </h3>
+                            </div>
+
+                            <div>
+                                <pre className="p-4 text-sm text-green-300 font-mono whitespace-pre-wrap wrap-break-word">
+                                    <Markdown>
+                                        {
+                                            explainErrorMutation.data?.data
+                                                .explaination
+                                        }
+                                    </Markdown>
+                                </pre>
+                            </div>
+                        </>
+                    )}
                 </div>
             )}
-        </div>
+        </ScrollArea>
     );
 };
 

@@ -716,3 +716,15 @@ export type CreateSubmissionType = {
     Params: Static<typeof CreateSubmissionSchema.params>;
     Body: Static<typeof CreateSubmissionSchema.body>;
 };
+
+export const ExplainErrorSchema = {
+    body: Type.Object({
+        code: Type.String(),
+        language: Type.Enum(SubmissionLanguage),
+        error_message: Type.String()
+    })
+};
+
+export type ExplainErrorType = {
+    Body: Static<typeof ExplainErrorSchema.body>;
+};

@@ -108,9 +108,73 @@ services:
     networks:
       - oj-internal
 
+  ollama:
+    image: ollama/ollama:latest
+    container_name: oj-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama-data:/root/.ollama
+    expose:
+      - "11434"
+    networks:
+      - oj-internal
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    container_name: oj-ollama-pull
+    restart: "no"
+    entrypoint:
+      - sh
+      - -c
+      - |
+        for i in 1 2 3 4 5; do
+          ollama pull "$${MODEL_NAME:-qwen3.5:2b}" && exit 0
+          echo "Model pull failed, retry $$i/5..."
+          sleep 5
+        done
+        exit 1
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      MODEL_NAME: "${MODEL_NAME:-qwen3.5:2b}"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - oj-internal
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  ai-service:
+    image: naman22a/oj-ai-service:latest
+    container_name: oj-ai-service
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: "${MODEL_NAME:-qwen3.5:2b}"
+    networks:
+      - oj-internal
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
 volumes:
   postgres_data:
   redis_data:
+  ollama_data:
 
 networks:
   oj-internal:

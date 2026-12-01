@@ -15,6 +15,7 @@ declare global {
             ACCESS_TOKEN?: string;
             SUBMISSION_RATE_LIMIT_MAX: string;
             LOG_LEVEL?: string;
+            AI_SERVICE_URL: string;
         }
     }
 }

@@ -113,7 +113,7 @@ services:
     container_name: oj-ollama
     restart: unless-stopped
     volumes:
-      - ollama-data:/root/.ollama
+      - ollama_data:/root/.ollama
     expose:
       - "11434"
     networks:
@@ -143,7 +143,7 @@ services:
       OLLAMA_HOST: http://ollama:11434
       MODEL_NAME: "${MODEL_NAME:-qwen3.5:2b}"
     volumes:
-      - ollama-data:/root/.ollama
+      - ollama_data:/root/.ollama
     networks:
       - oj-internal
     depends_on:
@@ -151,7 +151,7 @@ services:
         condition: service_healthy
 
   ai-service:
-    image: naman22a/oj-ai-service:latest
+    image: naman22a/oj-ai-service:${OJ_AI_VERSION:-latest}
     container_name: oj-ai-service
     restart: unless-stopped
     expose:

@@ -6,8 +6,8 @@ from langchain_ollama import ChatOllama
 
 load_dotenv()
 
-model = os.environ["MODEL"]
-base_url = os.environ["BASE_URL"]
+model = os.environ["OLLAMA_MODEL"]
+base_url = os.environ["OLLAMA_BASE_URL"]
 
 llm = ChatOllama(
     model=model,

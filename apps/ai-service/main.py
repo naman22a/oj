@@ -13,6 +13,14 @@ def check_health():
 
 @app.post("/internal/explain")
 def explain_error(body: ExplainErrorRequestBody) -> ExplainErrorResult:
+
+    print(f"""
+    [LOG]: sending model
+    code: {body.code}
+    language: {body.language}
+    error_message: {body.error_message}
+    """)
+
     response = chain.invoke(
         {
             "code": body.code,
@@ -20,6 +28,12 @@ def explain_error(body: ExplainErrorRequestBody) -> ExplainErrorResult:
             "error_message": body.error_message,
         }
     )
+
+    print(f"""
+        [LOG]: model output
+        code: {response.content}
+        """)
+
     content = response.content
     if isinstance(content, str):
         result = content

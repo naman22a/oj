@@ -20,7 +20,7 @@ if model_provider == "ollama":
     )
 elif model_provider == "google":
     llm = ChatGoogleGenerativeAI(
-        model="gemini-3.8-flash",
+        model="gemini-3.5-flash",
     )
 else:
     llm = None

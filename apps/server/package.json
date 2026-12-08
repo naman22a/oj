@@ -16,7 +16,8 @@
         "test": "NODE_OPTIONS='--import tsx' vitest run",
         "test:watch": "NODE_OPTIONS='--import tsx' vitest",
         "test:unit": "NODE_OPTIONS='--import tsx' vitest run tests/unit",
-        "test:integration": "NODE_OPTIONS='--import tsx' vitest run tests/integration"
+        "test:integration": "NODE_OPTIONS='--import tsx' vitest run tests/integration",
+        "lint": "pnpm oxlint --type-aware --type-check"
     },
     "keywords": [],
     "devEngines": {
@@ -39,6 +40,8 @@
         "@swc/core": "^1.16.22",
         "@types/jsonwebtoken": "^9.0.10",
         "@types/node": "^26.6.6",
+        "oxlint": "^1.96.0",
+        "oxlint-tsgolint": "^7.0.2009",
         "pino-pretty": "^13.2.0",
         "socket.io-client": "^4.8.4",
         "tsx": "^4.23.15",

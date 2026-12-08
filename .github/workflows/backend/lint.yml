@@ -1,0 +1,32 @@
+name: Lint for Backend
+
+on:
+    workflow_call:
+
+jobs:
+    validate:
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: apps/server
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v4
+              with:
+                  version: 12.21.0
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: pnpm
+                  cache-dependency-path: apps/server/pnpm-lock.yaml
+
+            - name: Install Dependencies
+              run: pnpm install
+
+            - name: Run Linter
+              run: pnpm lint

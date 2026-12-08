@@ -6,14 +6,16 @@ on:
             - master
         paths:
             - 'apps/server/**'
-            - '.github/workflows/**/*.yml'
+            - '.github/workflows/backend/**/*.yml'
+            - '.github/workflows/common/**/*.yml'
 
     pull_request:
         branches:
             - master
         paths:
             - 'apps/server/**'
-            - '.github/workflows/**/*.yml'
+            - '.github/workflows/backend/**/*.yml'
+            - '.github/workflows/common/**/*.yml'
 
 permissions:
     contents: read
@@ -24,28 +26,31 @@ concurrency:
 
 jobs:
     # CI
+    lint:
+        uses: ./.github/workflows/backend/lint.yml
+
     secrets-scan:
-        uses: ./.github/workflows/secrets-scan.yml
+        uses: ./.github/workflows/common/secrets-scan.yml
         secrets: inherit
 
     dependency-scan:
-        uses: ./.github/workflows/dependency-scan.yml
+        uses: ./.github/workflows/backend/dependency-scan.yml
 
     docker-scan:
-        uses: ./.github/workflows/docker-lint.yml
+        uses: ./.github/workflows/common/docker-lint.yml
 
     build-and-test:
-        uses: ./.github/workflows/build-and-test.yml
-        needs: [secrets-scan, dependency-scan, docker-scan]
+        uses: ./.github/workflows/backend/build-and-test.yml
+        needs: [lint, secrets-scan, dependency-scan, docker-scan]
         secrets: inherit
 
     docker-build-and-push:
-        uses: ./.github/workflows/docker-build-and-push.yml
+        uses: ./.github/workflows/backend/docker-build-and-push.yml
         needs: [build-and-test]
         secrets: inherit
 
     # CD
     deploy:
         needs: [docker-build-and-push]
-        uses: ./.github/workflows/deploy.yml
+        uses: ./.github/workflows/backend/deploy.yml
         secrets: inherit

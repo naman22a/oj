@@ -1,4 +1,4 @@
-name: Dependency Scan
+name: Dependency Scan for Backend
 
 on:
     workflow_call:

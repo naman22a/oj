@@ -34,6 +34,9 @@ jobs:
     docker-scan:
         uses: ./.github/workflows/docker-lint.yml
 
+    test:
+        uses: ./.github/workflows/tests-ai-service.yml
+
     docker-build-and-push:
         uses: ./.github/workflows/docker-build-and-push-ai-service.yml
         needs: [secrets-scan, dependency-scan, docker-scan]

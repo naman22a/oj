@@ -1,4 +1,4 @@
-name: Docker Build and Push for Backend
+name: Backend Docker Build and Push
 
 on:
     workflow_call:

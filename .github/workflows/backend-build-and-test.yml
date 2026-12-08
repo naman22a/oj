@@ -1,4 +1,4 @@
-name: Build and Test for Backend
+name: Backend Build and Test
 
 on:
     workflow_call:

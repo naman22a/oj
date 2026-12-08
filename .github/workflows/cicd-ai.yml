@@ -6,16 +6,16 @@ on:
             - master
         paths:
             - 'apps/ai-service/**'
-            - '.github/workflows/ai/**/*.yml'
-            - '.github/workflows/common/**/*.yml'
+            - '.github/workflows/ai-*.yml'
+            - '.github/workflows/common-*.yml'
 
     pull_request:
         branches:
             - master
         paths:
             - 'apps/ai-service/**'
-            - '.github/workflows/ai/**/*.yml'
-            - '.github/workflows/common/**/*.yml'
+            - '.github/workflows/ai-*.yml'
+            - '.github/workflows/common-*.yml'
 
 permissions:
     contents: read
@@ -27,29 +27,29 @@ concurrency:
 jobs:
     # CI
     lint:
-        uses: ./.github/workflows/ai/lint.yml
+        uses: ./.github/workflows/ai-lint.yml
 
     secrets-scan:
-        uses: ./.github/workflows/common/secrets-scan.yml
+        uses: ./.github/workflows/common-secrets-scan.yml
         secrets: inherit
 
     dependency-scan:
-        uses: ./.github/workflows/ai/dependency-scan.yml
+        uses: ./.github/workflows/ai-dependency-scan.yml
 
     docker-scan:
-        uses: ./.github/workflows/common/docker-lint.yml
+        uses: ./.github/workflows/common-docker-lint.yml
 
     test:
-        uses: ./.github/workflows/ai/tests.yml
+        uses: ./.github/workflows/ai-tests.yml
         needs: [lint, secrets-scan, dependency-scan, docker-scan]
 
     docker-build-and-push:
-        uses: ./.github/workflows/ai/docker-build-and-push.yml
+        uses: ./.github/workflows/ai-docker-build-and-push.yml
         needs: [test]
         secrets: inherit
 
     # CD
     deploy:
         needs: [docker-build-and-push]
-        uses: ./.github/workflows/deploy-ai.yml
+        uses: ./.github/workflows/ai-deploy.yml
         secrets: inherit

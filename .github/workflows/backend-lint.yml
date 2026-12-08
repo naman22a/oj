@@ -1,4 +1,4 @@
-name: Lint for Backend
+name: Backend Lint
 
 on:
     workflow_call:

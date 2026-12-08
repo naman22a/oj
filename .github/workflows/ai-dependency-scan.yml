@@ -1,10 +1,10 @@
-name: Tests for AI Service
+name: AI Dependency Scan
 
 on:
     workflow_call:
 
 jobs:
-    test:
+    dependency-check:
         runs-on: ubuntu-latest
         defaults:
             run:
@@ -21,9 +21,5 @@ jobs:
             - name: Install dependencies
               run: uv sync --locked --all-extras --dev
 
-            - name: Run Tests
-              env:
-                  MODEL_PROVIDER: ollama
-                  OLLAMA_BASE_URL: http://localhost:11434
-                  OLLAMA_MODEL: qwen3.5:2b
-              run: uv run pytest tests/ -v
+            - name: Run Audit
+              run: uv audit

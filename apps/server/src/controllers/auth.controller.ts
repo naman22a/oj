@@ -230,6 +230,17 @@ export const postLogout: Fastify.RouteHandler<LogoutType> = async (
     reply
 ) => {
     try {
+        // increment token version on logout
+        const em = await getEM();
+        const user = await em.findOne(User, { id: req.userId! });
+        await em
+            .createQueryBuilder(User)
+            .update({
+                tokenVersion: raw('token_version + 1')
+            })
+            .where({ id: user!.id })
+            .execute();
+
         reply
             .clearCookie(COOKIE_NAME, {
                 httpOnly: true,

@@ -22,7 +22,7 @@ jobs:
 
                   echo "Deploying OJ version: ${OJ_VERSION}"
 
-                  docker compose up -d
+                  docker compose up -d --no-deps --force-recreate api worker
 
             - name: Cleanup unused Docker images
               run: /home/naman/oj/apps/server/scripts/cleanup-docker-images.sh
